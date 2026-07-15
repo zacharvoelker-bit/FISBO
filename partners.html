@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner With Us - Gulf Coast FSBO</title>
+  <meta name="description" content="Join the Gulf Coast FSBO partner network. Connect with active local buyers and sellers across Florida's Gulf coast.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="stylesheet" href="css/partners.css?v=2">
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">Gulf Coast <span>FSBO</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="nav-menu" class="nav-menu">
+      <div class="nav-links">
+        <a href="index.html#browse">Browse Homes</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="partners.html" aria-current="page">Partners</a>
+      </div>
+      <a class="nav-cta" href="create-listing.html">List My Home - Free</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="partner-directory wrap" id="partner-directory" aria-labelledby="directory-title">
+    <div class="partner-directory-head">
+      <p class="partners-label">Trusted Network</p>
+      <h1 id="directory-title">Trusted Gulf Coast Partners</h1>
+      <p class="partner-directory-lead">Vetted local pros — inspectors, painters, window companies, and more — ready when buyers and sellers need them. Every company here applied through our partner program and was approved by our team.</p>
+      <div class="partner-directory-filters" id="partner-directory-filters" role="group" aria-label="Filter partners by category"></div>
+    </div>
+    <div class="partner-directory-grid" id="partner-directory-grid"></div>
+    <p class="partner-directory-empty" id="partner-directory-empty" hidden>
+      Our directory is just getting started. Local businesses — apply below to be considered for the Trusted Partners network.
+    </p>
+  </section>
+
+  <section class="partner-intake wrap" id="partner-form">
+    <div class="partner-intake-copy">
+      <p class="partners-label">Partner With Us</p>
+      <h2>Become a Trusted Gulf Coast Partner</h2>
+      <p class="partner-lead">Expand your reach, connect with active local buyers and sellers, and grow your business within our exclusive coastal real estate ecosystem.</p>
+      <ul class="partner-highlights">
+        <li>Featured in our Trusted Partners directory</li>
+        <li>High-intent buyers and sellers, not cold leads</li>
+        <li>Introductions only when the client opts in</li>
+      </ul>
+    </div>
+
+    <form class="partner-form" id="partner-application-form">
+      <div class="form-row">
+        <label>
+          <span>First Name</span>
+          <input type="text" name="firstName" required autocomplete="given-name">
+        </label>
+        <label>
+          <span>Last Name</span>
+          <input type="text" name="lastName" required autocomplete="family-name">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          <span>Email Address</span>
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+        <label>
+          <span>Phone Number</span>
+          <input type="tel" name="phone" required autocomplete="tel">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          <span>Business Name</span>
+          <input type="text" name="businessName" required>
+        </label>
+        <label>
+          <span>Physical City / Base Location</span>
+          <input type="text" name="city" required>
+        </label>
+      </div>
+      <label>
+        <span>Business Category</span>
+        <select name="category" id="partner-category" required>
+          <option value="">Select a category</option>
+          <option value="inspector">Property Inspector</option>
+          <option value="windows">Windows &amp; Doors</option>
+          <option value="painter">Painter</option>
+          <option value="landscaping">Landscaping</option>
+          <option value="contractor">Contractor / AC</option>
+          <option value="pest">Pest / Termite Control</option>
+          <option value="moving">Moving Company</option>
+          <option value="photographer">Photographer</option>
+          <option value="credit-repair">Credit Repair</option>
+          <option value="warranty">Home Warranty</option>
+          <option value="lender">Lender</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <p class="category-tooltip" id="category-tooltip" hidden role="status"></p>
+      <label>
+        <span>Website Link <em>(Optional)</em></span>
+        <input type="url" name="website" placeholder="https://" autocomplete="url">
+      </label>
+      <label>
+        <span>Tell us briefly how you'd like to partner with us</span>
+        <textarea name="message" rows="4" required placeholder="Share your service area, specialties, and what makes your business a great fit."></textarea>
+      </label>
+      <button type="submit" class="partner-submit">Submit Application</button>
+      <p class="form-note" id="partner-form-note" role="status"></p>
+    </form>
+  </section>
+
+  <section class="partner-benefits wrap" id="partner-benefits">
+    <div class="partner-benefits-head">
+      <h2>What It's Like to Work With Us</h2>
+      <p>Join a local network built around real transactions, not generic ad clicks.</p>
+    </div>
+    <div class="benefits-grid">
+      <article class="benefit-card">
+        <div class="benefit-icon" aria-hidden="true">🌟</div>
+        <h3>Unmatched Local Exposure</h3>
+        <p>We position your business directly in front of highly targeted, high-intent local audiences. From featured placement in our Trusted Partners directory to dedicated property pages across targeted regions, your brand gets noticed exactly when it matters most.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon" aria-hidden="true">🎯</div>
+        <h3>High-Intent, Pre-Qualified Leads</h3>
+        <p>No more wasting marketing dollars chasing cold contacts. Our platform captures buyers and sellers at the peak of their decision-making process — and introductions only happen when they ask for help.</p>
+      </article>
+      <article class="benefit-card">
+        <div class="benefit-icon" aria-hidden="true">🤝</div>
+        <h3>A Mutually Beneficial Ecosystem</h3>
+        <p>We don't just list your name; we build real relationships. Our vetted vendor directory acts as a community-driven network where local experts support one another with flat-fee sponsorship — never pay-per-lead schemes.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Gulf Coast FSBO · Clearwater, Florida · © 2026</div>
+</footer>
+
+<button type="button" class="partner-fab" id="partner-fab" hidden>Apply to Partner</button>
+
+<script type="module" src="js/partners.js"></script>
+</body>
+</html>

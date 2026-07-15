@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Listing - Gulf Coast FSBO</title>
+  <meta name="description" content="List your Gulf Coast home for free. No commissions, private contact info, go live within 24 hours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=16">
+  <link rel="stylesheet" href="css/create-listing.css?v=5">
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">Gulf Coast <span>FSBO</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="nav-menu" class="nav-menu">
+      <div class="nav-links">
+        <a href="index.html#browse">Browse Homes</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="partners.html">Partners</a>
+      </div>
+      <a class="nav-cta" href="create-listing.html" aria-current="page">List My Home - Free</a>
+    </div>
+  </div>
+</nav>
+
+<main class="create-page">
+  <div class="create-wrap">
+    <p class="create-eyebrow">Free to list. Always. · Private · No commissions</p>
+    <h1>Create Listing</h1>
+    <p class="concierge-link-wrap">
+      <button type="button" class="concierge-link" id="open-concierge">Prefer we build your listing for you? See our concierge option.</button>
+    </p>
+    <p class="create-sub">Three quick steps and your home is on the coast's radar.</p>
+
+    <div class="create-progress" id="progress" aria-label="Listing steps">
+      <div class="p-step active" data-step="1">
+        <div class="p-dot">1</div><span class="p-label">Your Home</span>
+      </div>
+      <div class="p-step" data-step="2">
+        <div class="p-dot">2</div><span class="p-label">Photos &amp; Story</span>
+      </div>
+      <div class="p-step" data-step="3">
+        <div class="p-dot">3</div><span class="p-label">Contact &amp; Review</span>
+      </div>
+    </div>
+
+    <div class="create-card">
+      <!-- STEP 1 -->
+      <div class="step-panel visible" id="step-1">
+        <h2>Tell us about your home</h2>
+        <p class="hint">Just the basics — you can fine-tune everything later.</p>
+
+        <label class="field-label" for="address">Street address</label>
+        <input type="text" id="address" name="address" placeholder="123 Gulf Blvd" autocomplete="street-address">
+
+        <div class="create-row">
+          <div>
+            <label class="field-label" for="city">Town</label>
+            <select id="city" name="city">
+              <option value="">Select a town…</option>
+              <option>Clearwater</option>
+              <option>Dunedin</option>
+              <option>St. Pete</option>
+              <option>Treasure Island</option>
+              <option>Madeira Beach</option>
+              <option>Indian Rocks Beach</option>
+              <option>Other Gulf Coast</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="zip">ZIP code</label>
+            <input type="text" id="zip" name="zip" placeholder="33767" inputmode="numeric" autocomplete="postal-code">
+          </div>
+        </div>
+
+        <div class="create-row3">
+          <div>
+            <label class="field-label" for="price">Asking price</label>
+            <input type="text" id="price" name="price" placeholder="$450,000" inputmode="numeric">
+          </div>
+          <div>
+            <label class="field-label" for="beds">Beds</label>
+            <input type="number" id="beds" name="beds" placeholder="3" min="0">
+          </div>
+          <div>
+            <label class="field-label" for="baths">Baths</label>
+            <input type="number" id="baths" name="baths" placeholder="2" min="0" step="0.5">
+          </div>
+        </div>
+
+        <div class="create-row">
+          <div>
+            <label class="field-label" for="sqft">Square feet</label>
+            <input type="number" id="sqft" name="sqft" placeholder="1800" min="0">
+          </div>
+          <div>
+            <label class="field-label" for="type">Home type</label>
+            <select id="type" name="type">
+              <option>Single family</option>
+              <option>Condo</option>
+              <option>Townhome</option>
+              <option>Mobile / manufactured</option>
+              <option>Vacant lot</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="create-btn-row">
+          <span></span>
+          <button type="button" class="create-btn create-btn-primary" data-next="2">Next: Photos &amp; Story</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step-2">
+        <h2>Show it off</h2>
+        <p class="hint">Homes with 5+ photos get far more buyer calls. Lead with your best exterior shot.</p>
+
+        <label class="dropzone" for="photos" id="dropzone">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 16V4m0 0 4 4m-4-4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div><strong>Click to upload</strong> or drag photos here</div>
+          <div class="dropzone-note">JPG or PNG · up to 20 photos</div>
+          <input type="file" id="photos" name="photos" accept="image/*" multiple>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+
+        <label class="field-label" for="headline">Listing headline</label>
+        <input type="text" id="headline" name="headline" placeholder="Charming beach cottage two blocks from the sand" maxlength="90">
+
+        <label class="field-label" for="description">Description</label>
+        <textarea id="description" name="description" placeholder="What do you love about this home? Mention the light, the porch, the walk to the water — buyers respond to the real story."></textarea>
+
+        <div class="create-btn-row">
+          <button type="button" class="create-btn create-btn-ghost" data-prev="1">Back</button>
+          <button type="button" class="create-btn create-btn-primary" data-next="3">Next: Contact &amp; Review</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step-3">
+        <h2>Almost there</h2>
+        <p class="hint">How should qualified buyers reach you?</p>
+
+        <div class="create-row">
+          <div>
+            <label class="field-label" for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Seller" autocomplete="name">
+          </div>
+          <div>
+            <label class="field-label" for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(727) 555-0123" autocomplete="tel">
+          </div>
+        </div>
+
+        <label class="field-label" for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="jane@email.com" autocomplete="email">
+
+        <div class="privacy">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span><strong>Your info stays private.</strong> We never sell your data or display your contact details publicly. Buyer calls come to us first — we qualify them, then connect them to you.</span>
+        </div>
+
+        <div class="review-block" id="review-summary">
+          <h3>Your listing <button type="button" class="edit" data-prev="1">Edit</button></h3>
+          <p id="review-text"></p>
+        </div>
+
+        <p class="create-error" id="form-error" role="alert"></p>
+
+        <div class="create-btn-row">
+          <button type="button" class="create-btn create-btn-ghost" data-prev="2">Back</button>
+          <button type="button" class="create-btn create-btn-primary" id="submit-btn">Publish My Listing — Free</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="step-panel" id="step-success">
+        <div class="create-success">
+          <div class="check" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2>Your listing is in!</h2>
+          <p>We're reviewing it now — most listings go live within 24 hours. We'll text you when it's up, and again the moment a buyer calls about your home.</p>
+          <div class="create-btn-row">
+            <a class="create-btn create-btn-primary" href="index.html">Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-bottom wrap">
+    <p>© 2026 Gulf Coast FSBO. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Concierge offer modal -->
+<div class="offer-overlay" id="offer-overlay">
+  <div class="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offer-title">
+    <div class="offer-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" width="30" height="30">
+        <path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 id="offer-title">Want us to build it for you?</h2>
+    <p>Our concierge team writes, polishes, and publishes your listing from your photos and details. <strong>Free to list yourself anytime.</strong> Full-service concierge is <strong>$149</strong> — or free for our first 10 sellers while we get the process dialed in.</p>
+    <div class="offer-btns">
+      <a class="create-btn create-btn-primary" href="tel:7275550123">Yes — build it for me</a>
+      <button type="button" class="create-btn create-btn-ghost" id="dismiss-offer">No thanks, I've got it</button>
+    </div>
+    <p class="offer-fine">DIY listing stays free. Choose "no thanks" and we won't ask again.</p>
+  </div>
+</div>
+
+<script type="module" src="js/create-listing.js"></script>
+</body>
+</html>

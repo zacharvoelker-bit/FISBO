@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feature My Listing - Gulf Coast FSBO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=17">
+  <style>
+    .feature-page { padding: 48px 0 72px; background: var(--sand); min-height: calc(100vh - 64px); }
+    .feature-card { max-width: 520px; margin: 0 auto; background: #fff; border: 1px solid #E3EAE9; border-radius: 16px; padding: 28px; }
+    .feature-card h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .feature-card p { color: var(--ink-soft); margin-bottom: 18px; line-height: 1.5; }
+    .feature-card label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.88rem; margin-bottom: 14px; }
+    .feature-card input { padding: 11px 12px; border: 1px solid #dfe6e5; border-radius: 10px; font: inherit; }
+    .feature-card button { width: 100%; padding: 12px 16px; border: none; border-radius: 999px; background: var(--gulf); color: #fff; font-weight: 700; cursor: pointer; }
+    .feature-note { margin-top: 14px; font-size: 0.9rem; min-height: 1.2em; }
+    .feature-note.ok { color: var(--gulf-dark); }
+    .feature-note.err { color: #9b3a2a; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">Gulf Coast <span>FSBO</span></a>
+    <div class="nav-menu" id="nav-menu">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="create-listing.html">Create Listing</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="feature-page">
+  <div class="wrap">
+    <div class="feature-card">
+      <h1>Feature my listing</h1>
+      <p>Optional spotlight: top of homepage and town results, with a visible <strong>Featured</strong> badge. <strong>$49/week</strong>. Your DIY listing stays free either way.</p>
+      <form id="feature-form">
+        <label>
+          Listing ID
+          <input type="number" name="listingId" min="1" required placeholder="From your confirmation email">
+        </label>
+        <label>
+          Email on the listing
+          <input type="email" name="email" required placeholder="you@example.com">
+        </label>
+        <button type="submit">Request Featured</button>
+      </form>
+      <p class="feature-note" id="feature-note" role="status"></p>
+    </div>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('feature-form');
+  const note = document.getElementById('feature-note');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    note.className = 'feature-note';
+    note.textContent = 'Sending…';
+    const data = new FormData(form);
+    try {
+      const res = await fetch('/api/feature-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          listingId: Number(data.get('listingId')),
+          email: String(data.get('email') || '').trim(),
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok) throw new Error(payload.error || 'Request failed');
+      note.className = 'feature-note ok';
+      note.textContent = payload.message || 'Request received. We’ll email you to confirm.';
+      form.reset();
+    } catch (err) {
+      note.className = 'feature-note err';
+      note.textContent = err.message;
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Gulf Coast FSBO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=17">
+  <style>
+    .admin-page { padding: 40px 0 64px; background: var(--sand); min-height: calc(100vh - 64px); }
+    .admin-head { margin-bottom: 28px; }
+    .admin-head h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    .admin-key-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-top: 16px; }
+    .admin-key-row label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 600; }
+    .admin-key-row input { padding: 10px 12px; border: 1px solid #dfe6e5; border-radius: 10px; min-width: 220px; }
+    .admin-key-row button { padding: 10px 18px; border: none; border-radius: 999px; background: var(--gulf); color: #fff; font-weight: 700; cursor: pointer; }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 16px; }
+    .admin-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid #d5e0df; background: #fff; font-weight: 600; cursor: pointer; }
+    .admin-tab[aria-selected="true"] { background: var(--gulf); border-color: var(--gulf); color: #fff; }
+    .admin-list { display: grid; gap: 16px; }
+    .admin-card { background: #fff; border: 1px solid #E3EAE9; border-radius: 14px; padding: 18px; }
+    .admin-card.is-featured { border-color: var(--sunset); box-shadow: 0 0 0 2px rgba(232, 140, 74, 0.25); }
+    .admin-card h2 { font-size: 1.1rem; margin-bottom: 6px; }
+    .admin-meta { color: var(--ink-soft); font-size: 0.88rem; margin-bottom: 10px; }
+    .admin-contact { font-size: 0.9rem; margin-bottom: 12px; }
+    .admin-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .admin-photos img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .admin-actions button { padding: 8px 14px; border-radius: 999px; border: none; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+    .btn-live { background: var(--sunset); color: #fff; }
+    .btn-feature { background: var(--gulf); color: #fff; }
+    .btn-muted { background: #eef2f1; color: var(--ink); }
+    .admin-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--seafoam); color: var(--gulf-dark); margin-right: 6px; }
+    .admin-pill.featured { background: var(--sunset); color: #fff; }
+    .admin-empty, .admin-error, .admin-note { text-align: center; color: var(--ink-soft); padding: 24px; }
+    .admin-error { color: #9b3a2a; }
+    .admin-note { text-align: left; padding: 0 0 12px; font-size: 0.9rem; }
+    .outbox-card pre { white-space: pre-wrap; font-family: Inter, sans-serif; font-size: 0.88rem; background: #f7f9f8; padding: 12px; border-radius: 10px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html">Gulf Coast <span>FSBO</span></a>
+    <div class="nav-menu" id="nav-menu">
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="create-listing.html">Create Listing</a>
+        <a href="admin.html" aria-current="page">Admin</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="admin-page">
+  <div class="wrap">
+    <div class="admin-head">
+      <h1>Listings admin</h1>
+      <p>Review pending, feature live listings ($49/week), and run 14-day check-ins.</p>
+      <div class="admin-key-row">
+        <label>
+          Admin key
+          <input type="password" id="admin-key" value="dev-admin" autocomplete="off">
+        </label>
+        <button type="button" id="reload-btn">Reload</button>
+        <button type="button" id="run-checkins-btn" class="btn-muted" style="background:#eef2f1;color:var(--ink)">Run check-ins now</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab" data-tab="pending" aria-selected="true">Pending</button>
+      <button type="button" class="admin-tab" data-tab="live" aria-selected="false">Live</button>
+      <button type="button" class="admin-tab" data-tab="outbox" aria-selected="false">Check-in outbox</button>
+    </div>
+
+    <p class="admin-note" id="admin-note"></p>
+    <div class="admin-list" id="admin-list"></div>
+    <p class="admin-empty" id="admin-empty" hidden>Nothing here yet.</p>
+    <p class="admin-error" id="admin-error" hidden></p>
+  </div>
+</main>
+
+<script>
+  const listEl = document.getElementById('admin-list');
+  const emptyEl = document.getElementById('admin-empty');
+  const errorEl = document.getElementById('admin-error');
+  const noteEl = document.getElementById('admin-note');
+  const keyInput = document.getElementById('admin-key');
+  let activeTab = 'pending';
+  let featuredPrice = '$49/week';
+
+  function adminKey() {
+    return keyInput.value.trim() || 'dev-admin';
+  }
+
+  function headers() {
+    return {
+      'Content-Type': 'application/json',
+      'x-admin-key': adminKey(),
+    };
+  }
+
+  async function patchListing(id, body) {
+    const res = await fetch(`/api/listings/${id}`, {
+      method: 'PATCH',
+      headers: headers(),
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Update failed');
+    return data;
+  }
+
+  function escapeHtml(value) {
+    return String(value || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderPending(listings) {
+    noteEl.textContent = 'Mark listings live to start the 14-day check-in clock.';
+    return listings.map((listing) => `
+      <article class="admin-card" data-id="${listing.id}">
+        <h2>${escapeHtml(listing.headline || listing.address)}</h2>
+        <p class="admin-meta">${escapeHtml(listing.address)}, ${escapeHtml(listing.city)}${listing.zip ? ' ' + escapeHtml(listing.zip) : ''} · ${escapeHtml(listing.price || 'Price TBD')} · ${listing.beds || '?'} bed / ${listing.baths || '?'} bath</p>
+        <p class="admin-contact"><strong>${escapeHtml(listing.name)}</strong> · ${escapeHtml(listing.phone || '—')} · ${escapeHtml(listing.email || '—')}</p>
+        ${listing.description ? `<p class="admin-meta">${escapeHtml(listing.description)}</p>` : ''}
+        <div class="admin-photos">
+          ${(listing.photos || []).map((src) => `<img src="${src}" alt="">`).join('')}
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn-live" data-action="live" data-id="${listing.id}">Mark live</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderLive(listings) {
+    noteEl.textContent = `Featured Listing is ${featuredPrice}, always badge-labeled. Use backdate + Run check-ins to demo the 14-day flow.`;
+    return listings.map((listing) => `
+      <article class="admin-card${listing.featured ? ' is-featured' : ''}" data-id="${listing.id}">
+        <h2>
+          ${listing.featured ? '<span class="admin-pill featured">Featured</span>' : ''}
+          ${escapeHtml(listing.headline || listing.address)}
+        </h2>
+        <p class="admin-meta">
+          ${escapeHtml(listing.address)}, ${escapeHtml(listing.city)}
+          · published ${escapeHtml(listing.publishedAt || '—')}
+          · check-in: <strong>${escapeHtml(listing.checkinStatus || 'none')}</strong>
+          ${listing.featuredDeclined ? ' · Featured declined' : ''}
+        </p>
+        <p class="admin-contact"><strong>${escapeHtml(listing.name)}</strong> · ${escapeHtml(listing.phone || '—')} · ${escapeHtml(listing.email || '—')}</p>
+        <div class="admin-photos">
+          ${(listing.photos || []).map((src) => `<img src="${src}" alt="">`).join('')}
+        </div>
+        <div class="admin-actions">
+          ${listing.featured
+            ? `<button type="button" class="btn-muted" data-action="unfeature" data-id="${listing.id}">Remove Featured</button>`
+            : `<button type="button" class="btn-feature" data-action="feature" data-id="${listing.id}">Feature (${featuredPrice})</button>`}
+          <button type="button" class="btn-muted" data-action="backdate" data-id="${listing.id}">Backdate 14 days</button>
+          <button type="button" class="btn-muted" data-action="yes" data-id="${listing.id}">Simulate YES</button>
+          <button type="button" class="btn-muted" data-action="no" data-id="${listing.id}">Simulate NO</button>
+          <button type="button" class="btn-muted" data-action="decline" data-id="${listing.id}">Simulate DECLINE</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderOutbox(messages) {
+    noteEl.textContent = 'Messages are logged here until Twilio/Resend is wired. Seller replies can be simulated on the Live tab.';
+    if (!messages.length) return '';
+    return messages.map((msg) => `
+      <article class="admin-card outbox-card">
+        <h2>${escapeHtml(msg.kind)} · listing #${msg.listingId}</h2>
+        <p class="admin-meta">${escapeHtml(msg.name)} · ${escapeHtml(msg.channel)} · ${escapeHtml(msg.status)} · ${escapeHtml(msg.createdAt)}</p>
+        <p class="admin-meta">${escapeHtml(msg.address)}, ${escapeHtml(msg.city)} · ${escapeHtml(msg.email || msg.phone || '')}</p>
+        ${msg.subject ? `<p><strong>${escapeHtml(msg.subject)}</strong></p>` : ''}
+        <pre>${escapeHtml(msg.body)}</pre>
+      </article>
+    `).join('');
+  }
+
+  async function load() {
+    errorEl.hidden = true;
+    emptyEl.hidden = true;
+    listEl.innerHTML = '';
+
+    try {
+      if (activeTab === 'outbox') {
+        const res = await fetch(`/api/admin/checkin-outbox?key=${encodeURIComponent(adminKey())}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to load outbox');
+        const messages = data.messages || [];
+        listEl.innerHTML = renderOutbox(messages);
+        emptyEl.hidden = messages.length > 0;
+        return;
+      }
+
+      const status = activeTab === 'pending' ? 'pending' : 'all';
+      const res = await fetch(`/api/listings?status=${status}&key=${encodeURIComponent(adminKey())}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to load');
+      featuredPrice = data.featuredPrice || featuredPrice;
+
+      let listings = data.listings || [];
+      if (activeTab === 'live') {
+        listings = listings.filter((item) => item.status === 'live');
+        listEl.innerHTML = renderLive(listings);
+      } else {
+        listEl.innerHTML = renderPending(listings);
+      }
+      emptyEl.hidden = listings.length > 0;
+    } catch (err) {
+      errorEl.hidden = false;
+      errorEl.textContent = err.message;
+    }
+  }
+
+  document.querySelectorAll('.admin-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activeTab = tab.dataset.tab;
+      document.querySelectorAll('.admin-tab').forEach((el) => {
+        el.setAttribute('aria-selected', String(el.dataset.tab === activeTab));
+      });
+      load();
+    });
+  });
+
+  document.getElementById('reload-btn').addEventListener('click', load);
+
+  document.getElementById('run-checkins-btn').addEventListener('click', async () => {
+    try {
+      const res = await fetch('/api/admin/run-checkins', {
+        method: 'POST',
+        headers: headers(),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed');
+      noteEl.textContent = `Check-ins run: ${data.initial} initial, ${data.followup} follow-ups.`;
+      if (activeTab === 'outbox' || activeTab === 'live') await load();
+      else {
+        activeTab = 'outbox';
+        document.querySelectorAll('.admin-tab').forEach((el) => {
+          el.setAttribute('aria-selected', String(el.dataset.tab === 'outbox'));
+        });
+        await load();
+      }
+    } catch (err) {
+      errorEl.hidden = false;
+      errorEl.textContent = err.message;
+    }
+  });
+
+  listEl.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    const id = button.dataset.id;
+    const action = button.dataset.action;
+    button.disabled = true;
+
+    try {
+      if (action === 'live') await patchListing(id, { status: 'live' });
+      if (action === 'feature') await patchListing(id, { featured: true, featuredWeeks: 1 });
+      if (action === 'unfeature') await patchListing(id, { featured: false });
+      if (action === 'backdate') await patchListing(id, { backdateDays: 14, checkinStatus: 'none' });
+      if (action === 'yes') await patchListing(id, { checkinReply: 'yes' });
+      if (action === 'no') await patchListing(id, { checkinReply: 'no' });
+      if (action === 'decline') await patchListing(id, { checkinReply: 'decline' });
+      await load();
+    } catch (err) {
+      errorEl.hidden = false;
+      errorEl.textContent = err.message;
+      button.disabled = false;
+    }
+  });
+
+  load();
+</script>
+</body>
+</html>
